@@ -153,6 +153,16 @@ html, body { margin:0; padding:0; }
 .sj-x-btn { margin-right:auto; background:none; border:none; color: var(--ink-muted); cursor:pointer; font-size: 14px; }
 
 .sj-empty { color: var(--ink-muted); font-size:0.85rem; text-align:center; padding: 14px 0; }
+
+.sj-reading-plan-card { margin-bottom: 18px; }
+.sj-reading-plan-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+.sj-reading-plan-grid > div { text-align:center; padding:12px 8px; border:1px solid var(--hairline); border-radius:10px; background:rgba(180,140,70,0.05); }
+.sj-reading-plan-grid strong { display:block; font-size:1.35rem; color:var(--burgundy); margin-bottom:3px; }
+.sj-reading-plan-grid span { display:block; font-size:.78rem; color:var(--ink-muted); }
+@media (max-width:600px) {
+  .sj-reading-plan-grid { grid-template-columns:1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -246,6 +256,7 @@ function initApp() {
     '</header>' +
     '<div class="sj-backup-row">' +
       '<button class="sj-backup-btn" id="export-backup">&#128190; تصدير نسخة احتياطية</button>' +
+      '<button class="sj-backup-btn" id="export-pdf">&#128196; تصدير PDF</button>' +
       '<button class="sj-backup-btn" id="import-backup-btn">&#128228; استيراد نسخة احتياطية</button>' +
       '<input type="file" id="import-backup-input" accept="application/json" style="display:none">' +
       '<span class="sj-backup-note">احتفظ بنسخة بين حين وآخر حتى لا تفقد تأملاتك</span>' +
@@ -268,6 +279,7 @@ function initApp() {
   });
 
   document.getElementById('export-backup').addEventListener('click', exportBackup);
+  document.getElementById('export-pdf').addEventListener('click', exportPDF);
   document.getElementById('import-backup-btn').addEventListener('click', function() {
     document.getElementById('import-backup-input').click();
   });
@@ -298,6 +310,77 @@ function exportBackup() {
   } catch (e) {
     console.error(e);
     alert('تعذّر تصدير النسخة الاحتياطية.');
+  }
+}
+
+function exportPDF() {
+  try {
+    var readChapters = 0;
+    Object.keys(DB.progress).forEach(function(k) { readChapters += (DB.progress[k] || []).length; });
+    var percent = Math.round((readChapters / TOTAL_CHAPTERS) * 1000) / 10;
+    var allBooks = OT_BOOKS.concat(NT_BOOKS);
+    var html = '';
+
+    html += '<div class="report-title"><h1>مذبحي</h1><p>مفكرة التأمل في الكلمة</p></div>';
+    html += '<div class="summary">';
+    html += '<div><b>نسبة القراءة:</b> ' + percent + '%</div>';
+    html += '<div><b>الإصحاحات المقروءة:</b> ' + readChapters + ' / ' + TOTAL_CHAPTERS + '</div>';
+    html += '<div><b>التأملات:</b> ' + DB.entries.length + '</div>';
+    html += '<div><b>التساؤلات المفتوحة:</b> ' + DB.questions.filter(function(q){ return !q.resolved; }).length + '</div>';
+    html += '<div><b>الصلوات المُستجابة:</b> ' + DB.prayers.filter(function(p){ return p.answered; }).length + '</div>';
+    html += '</div>';
+
+    html += '<h2>خريطة القراءة</h2><table><thead><tr><th>السفر</th><th>المقروء</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody>';
+    allBooks.forEach(function(b) {
+      var read = (DB.progress[b[0]] || []).length;
+      html += '<tr><td>' + esc(b[0]) + '</td><td>' + read + '</td><td>' + b[1] + '</td><td>' + (read === b[1] ? 'مقروء بالكامل' : (read ? 'قيد القراءة' : 'لم يبدأ')) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+
+    html += '<h2>التأملات</h2>';
+    if (!DB.entries.length) html += '<p class="muted">لا توجد تأملات مدونة.</p>';
+    DB.entries.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; }).forEach(function(en) {
+      html += '<section class="item">';
+      html += '<h3>' + esc(en.reference || 'بلا مرجع') + '</h3>';
+      html += '<div class="meta">' + fmtDate(en.date) + ' — ' + (en.method === 'soap' ? 'SOAP' : 'الأسئلة الثلاثة') + '</div>';
+      if (en.observation) html += '<p><b>الملاحظة:</b> ' + esc(en.observation) + '</p>';
+      if (en.godAsks) html += '<p><b>ماذا يقول لي الله:</b> ' + esc(en.godAsks) + '</p>';
+      if (en.application) html += '<p><b>التطبيق:</b> ' + esc(en.application) + '</p>';
+      if (en.prayer) html += '<p><b>الصلاة:</b> ' + esc(en.prayer) + '</p>';
+      if (en.q1) html += '<p><b>ماذا تعلّمت:</b> ' + esc(en.q1) + '</p>';
+      if (en.q2) html += '<p><b>ما الذي أحتاج أن أطبقه:</b> ' + esc(en.q2) + '</p>';
+      if (en.q3) html += '<p><b>ما الذي سأصلي من أجله:</b> ' + esc(en.q3) + '</p>';
+      html += '</section>';
+    });
+
+    html += '<h2>الوعود والسمات</h2>';
+    html += '<section class="item"><h3>الوعود</h3>';
+    if (!DB.themes.promises.length) html += '<p class="muted">لا توجد بيانات.</p>';
+    DB.themes.promises.forEach(function(x){ html += '<p>• ' + esc(x.text || x.title || '') + (x.reference ? ' — ' + esc(x.reference) : '') + '</p>'; });
+    html += '</section><section class="item"><h3>سمات الله</h3>';
+    if (!DB.themes.attributes.length) html += '<p class="muted">لا توجد بيانات.</p>';
+    DB.themes.attributes.forEach(function(x){ html += '<p>• ' + esc(x.text || x.title || '') + (x.reference ? ' — ' + esc(x.reference) : '') + '</p>'; });
+    html += '</section>';
+
+    html += '<h2>التساؤلات</h2>';
+    if (!DB.questions.length) html += '<p class="muted">لا توجد تساؤلات.</p>';
+    DB.questions.forEach(function(q){ html += '<section class="item"><p><b>' + esc(q.text || q.question || '') + '</b></p><div class="meta">' + fmtDate(q.date) + ' — ' + (q.resolved ? 'تمت الإجابة' : 'مفتوح') + '</div>' + (q.answer ? '<p><b>الإجابة:</b> ' + esc(q.answer) + '</p>' : '') + '</section>'; });
+
+    html += '<h2>إجابات الصلاة</h2>';
+    if (!DB.prayers.length) html += '<p class="muted">لا توجد صلوات مسجلة.</p>';
+    DB.prayers.forEach(function(pr){ html += '<section class="item"><p><b>الطلب:</b> ' + esc(pr.request || '') + '</p><div class="meta">' + fmtDate(pr.date) + ' — ' + (pr.answered ? 'مُستجاب' : 'معلّق') + '</div>' + (pr.answerText ? '<p><b>الاستجابة:</b> ' + esc(pr.answerText) + '</p>' : '') + '</section>'; });
+
+    var w = window.open('', '_blank');
+    if (!w) { alert('المتصفح منع نافذة PDF. اسمح بالنوافذ المنبثقة ثم جرّب مرة أخرى.'); return; }
+    w.document.open();
+    w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>مذبحي - تقرير PDF</title><style>' +
+      '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;color:#222;line-height:1.8;font-size:12px;background:#fff}.report-title{text-align:center;border-bottom:2px solid #777;padding-bottom:12px;margin-bottom:16px}.report-title h1{margin:0;font-size:25px}.report-title p{margin:0;color:#666}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:#f5f5f5;padding:10px;border-radius:8px;margin-bottom:18px}h2{font-size:18px;border-bottom:1px solid #bbb;padding-bottom:4px;margin:22px 0 9px}h3{font-size:14px;margin:0 0 2px}table{width:100%;border-collapse:collapse;margin-bottom:15px;page-break-inside:auto}th,td{border:1px solid #bbb;padding:5px;text-align:right}th{background:#eee}.item{border:1px solid #ddd;border-radius:7px;padding:8px 10px;margin:7px 0;page-break-inside:avoid}.item p{margin:3px 0}.meta,.muted{color:#666;font-size:10px}.item h3{font-size:13px}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}' +
+      '</style></head><body>' + html + '<script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>');
+    w.document.close();
+    pulseSeal();
+  } catch (e) {
+    console.error(e);
+    alert('تعذّر تجهيز تقرير PDF.');
   }
 }
 function importBackup(file) {
@@ -352,6 +435,22 @@ function renderMain() {
 }
 
 /* ================= DASHBOARD ================= */
+
+function getYearReadingPlan(readChapters) {
+  var now = new Date();
+  var end = new Date(now.getFullYear(), 11, 31);
+  var startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var daysLeft = Math.floor((end - startToday) / 86400000) + 1; // include today
+  if (daysLeft < 1) daysLeft = 1;
+  var remaining = Math.max(0, TOTAL_CHAPTERS - readChapters);
+  var daily = daysLeft > 0 ? remaining / daysLeft : remaining;
+  return {
+    remaining: remaining,
+    daysLeft: daysLeft,
+    daily: Math.round(daily * 100) / 100
+  };
+}
+
 function dashboardHTML() {
   var readChapters = 0;
   Object.keys(DB.progress).forEach(function(k) { readChapters += (DB.progress[k] || []).length; });
@@ -368,6 +467,21 @@ function dashboardHTML() {
   html += statCard('&#10024;', DB.entries.length, 'تأملات مدوّنة', 'var(--blue)');
   html += statCard('&#10067;', openQ, 'تساؤلات مفتوحة', 'var(--gold)');
   html += statCard('&#129330;', answeredP, 'صلوات مُستجابة', 'var(--sage)');
+  html += '</section>';
+
+  var yearPlan = getYearReadingPlan(readChapters);
+  var dailyText = yearPlan.remaining === 0 ? 'أتممت القراءة 🎉' : (yearPlan.daily < 1 ? yearPlan.daily.toFixed(2) : yearPlan.daily.toFixed(1));
+
+  html += '<section class="sj-card sj-reading-plan-card">';
+  html += '<div class="sj-card-head"><h2>📅 خطة إتمام الكتاب قبل 31/12</h2><span class="sj-muted">متوسط يومي</span></div>';
+  html += '<div class="sj-reading-plan-grid">';
+  html += '<div><strong>' + yearPlan.remaining + '</strong><span>إصحاح متبقي</span></div>';
+  html += '<div><strong>' + yearPlan.daysLeft + '</strong><span>يوم متبقي</span></div>';
+  html += '<div><strong>' + dailyText + '</strong><span>إصحاح / يوم</span></div>';
+  html += '</div>';
+  html += '<p class="sj-hint">' + (yearPlan.remaining === 0
+    ? 'مبروك! خلصت قراءة الكتاب بالكامل قبل نهاية السنة.'
+    : 'لو حافظت على متوسط ' + dailyText + ' إصحاح يوميًا، هتقدر تكمّل الكتاب قبل 31 ديسمبر.') + '</p>';
   html += '</section>';
 
   html += '<div class="sj-two-col">';
