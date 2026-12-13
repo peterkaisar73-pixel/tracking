@@ -1,81 +1,103 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>خطة قراءة الكتاب المقدس · 10 شهور</title>
-<meta name="theme-color" content="#0b1530"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>خطة قراءة الكتاب المقدس</title><meta name="theme-color" content="#0b1530"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
 :root{--bg:#f6f7fb;--c:#fff;--t:#1b2440;--m:#6a7391;--a:#2f5496;--g:#d9a520;--ok:#2e9b5f;--b:#dde1ee}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1426;--c:#18203a;--t:#e8ebf7;--m:#98a2c4;--a:#7da2ff;--b:#2a3355}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:70px}
-header{background:#0b1530;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;text-align:center}
-header h1{margin:0;font-size:17px}header small{color:#aab6e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:72px}
+header{background:#0b1530;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;text-align:center}header h1{margin:0;font-size:17px}header small{color:#aab6e6}
 .bar{height:6px;background:#26325e;border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a520,#ffe28a);width:0;transition:width .6s}
 main{max-width:760px;margin:0 auto;padding:12px}
 nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--m);padding:12px 4px;font:inherit;font-size:14px}nav button.on{color:var(--a);font-weight:700;box-shadow:inset 0 3px var(--a)}
-.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin:10px 0}
-.card h3{margin:0 0 2px;font-size:13px;color:var(--m);font-weight:600}.ref{font-size:21px;font-weight:700}.ttl{color:var(--a);margin:2px 0 6px}
-.bg,.q{font-size:14px;color:var(--m);margin:6px 0}.q{color:var(--t)}
-.chk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px;border:2px solid var(--a);border-radius:12px;background:none;color:var(--a);font:inherit;font-weight:700;font-size:16px}
-.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.sat{border-color:var(--g);background:linear-gradient(var(--c),var(--c)) padding-box}.v{font-size:19px;color:var(--g);font-weight:700}
-.row{display:flex;gap:6px;align-items:center}.row button,.btn{border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}.row .grow{flex:1;text-align:center;font-weight:700}
-.r{display:grid;grid-template-columns:34px 1fr auto;gap:8px;padding:10px;border-bottom:1px solid var(--b);cursor:pointer;font-size:14px}.r.now{background:rgba(217,165,32,.15)}.r.s{background:rgba(46,155,95,.08)}.r b{color:var(--a)}.r .n{color:var(--m)}.ck{white-space:nowrap}
-select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--b);background:var(--c);color:var(--t);font:inherit}
-.sky{background:radial-gradient(ellipse at 50% 40%,#16245a,#070b1d 70%);border-radius:14px;overflow:auto;height:68vh;touch-action:pan-x pan-y pinch-zoom}
-.sky svg{display:block;min-width:100%}.st{fill:#4b5a96;opacity:.45;transition:.5s}.st.on{fill:#ffe28a;opacity:1;filter:drop-shadow(0 0 3px #ffd54a);animation:tw 3s infinite}.st.h{fill:#ffe28a;opacity:.85}.st.new{animation:pop 1.2s}
-.ln{stroke:#ffd54a;stroke-width:.8;fill:none;opacity:0;transition:opacity 1s}.ln.on{opacity:.7}.lb{fill:#6f7db5;font-size:10px;text-anchor:middle}.lb.on{fill:#ffe28a;font-weight:700}
-@keyframes tw{50%{opacity:.6}}@keyframes pop{0%{r:2;opacity:0}40%{r:9;opacity:1}100%{}}
-.toast{position:fixed;top:calc(70px + env(safe-area-inset-top));inset-inline:12px;margin:auto;max-width:420px;background:#0b1530;color:#ffe28a;border:1px solid #d9a520;border-radius:14px;padding:12px 16px;text-align:center;z-index:9;transform:translateY(-140px);transition:.5s}.toast.show{transform:none}
-.sum{display:flex;justify-content:space-around;text-align:center;color:#cfd6f5;padding:8px 0}.sum b{display:block;color:#ffe28a;font-size:20px}
+nav button{flex:1;border:0;background:none;color:var(--m);padding:12px 2px;font:inherit;font-size:13px}nav button.on{color:var(--a);font-weight:700;box-shadow:inset 0 3px var(--a)}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin:10px 0}.card h3{margin:0 0 2px;font-size:13px;color:var(--m)}
+.ref{font-size:21px;font-weight:700}.ttl{color:var(--a);margin:2px 0 6px}.bg,.q{font-size:14px;color:var(--m);margin:6px 0}.q{color:var(--t)}
+.chk{display:block;width:100%;margin-top:10px;padding:12px;border:2px solid var(--a);border-radius:12px;background:none;color:var(--a);font:inherit;font-weight:700}.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sat{border-color:var(--g)}.v{font-size:19px;color:var(--g);font-weight:700}
+.row{display:flex;gap:6px;align-items:center;margin:8px 0}.btn,.row button{border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px}.grow{flex:1;text-align:center;font-weight:700}
+.r{display:grid;grid-template-columns:34px 1fr auto;gap:8px;padding:10px;border-bottom:1px solid var(--b);cursor:pointer;font-size:14px}.r.now{background:rgba(217,165,32,.18)}.r.s{background:rgba(46,155,95,.08)}.r b{color:var(--a)}.n{color:var(--m)}
+select,input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--b);background:var(--c);color:var(--t);font:inherit}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.g button{padding:10px 0;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);font:inherit}.g button.on{background:#ffd54a;color:#1b2440;border-color:#ffd54a;font-weight:700}.g button.h{background:#fff3c4;color:#1b2440}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.bk{background:radial-gradient(circle at 50% 40%,#16245a,#070b1d);border-radius:14px;padding:6px;text-align:center;color:#cfd6f5;font-size:13px;border:1px solid #26325e}.bk.done{border-color:#ffd54a;box-shadow:0 0 14px rgba(255,213,74,.5)}
+.bk svg{width:100%;display:block}.st{fill:#56659f;opacity:.55}.st.on{fill:#ffe28a;opacity:1;filter:drop-shadow(0 0 2px #ffd54a)}.st.h{fill:#ffe28a;opacity:.8}.ln{stroke:#ffd54a;stroke-width:.8;fill:none;stroke-linejoin:round}.em{font-size:30px;text-anchor:middle;dominant-baseline:central;opacity:.95}
+.fin{background:radial-gradient(circle,#27407f,#070b1d);color:#ffe28a;border-radius:16px;padding:12px;text-align:center;margin:10px 0}.fin svg{width:100%;max-width:340px}
+.ov{position:fixed;inset:0;background:rgba(5,8,22,.88);z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}.ov>div{background:#0b1530;border:1px solid #d9a520;border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center;color:#ffe28a}.ov .big{font-size:84px;animation:pp 1.2s}.ov .btn{margin-top:12px;background:#d9a520;color:#0b1530;border:0;font-weight:700;padding:10px 24px}.ov label{display:block;text-align:right;color:#cfd6f5;margin:10px 0 4px;font-size:14px}.ov select{background:#18203a;color:#fff}
+@keyframes pp{0%{transform:scale(.2) rotate(-30deg);opacity:0}70%{transform:scale(1.25)}100%{transform:none}}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top));inset-inline:12px;margin:auto;max-width:420px;background:#0b1530;color:#ffe28a;border:1px solid #d9a520;border-radius:14px;padding:12px 16px;text-align:center;z-index:30;transform:translateY(-160px);transition:.5s}.toast.show{transform:none}
 </style></head><body>
 <header><h1>📖 خطة قراءة الكتاب المقدس</h1><small id="sub"></small><div class="bar"><i id="pb"></i></div></header>
-<main id="m"></main><div class="toast" id="ts"></div>
-<nav><button data-t="d">اليوم</button><button data-t="p">الخطة</button><button data-t="s">السماء ✨</button></nav>
+<main id="m"></main><div class="toast" id="ts"></div><div id="ov"></div>
+<nav><button data-t="d">اليوم</button><button data-t="p">الخطة</button><button data-t="r">سجّل قراءتك</button><button data-t="s">السماء ✨</button></nav>
 <script src="data.js"></script>
 <script>
-const P=PLAN,K='bible10v1',D=P.days,BK=P.books;let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-S=S||{done:{1:{o:1},2:{o:1},3:{o:1},4:{o:1}}};
-const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},$=s=>document.querySelector(s);
-const pd=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])},dn=(s,o)=>pd(s).toLocaleDateString('ar-EG-u-nu-latn',o||{weekday:'long',day:'numeric',month:'long'});
-const isD=(d,t)=>!!(S.done[d]&&S.done[d][t]);
-function today(){const t=new Date();t.setHours(0,0,0,0);return Math.min(Math.max(Math.round((t-pd(D[0].date))/864e5),0),D.length-1)}
-let cur=today(),tab='d',zoom=1,fresh={};
-function lit(){const L=BK.map(b=>new Array(b.c).fill(0));P.det.forEach(x=>{if(isD(x[0],x[2]))x[3].forEach(c=>L[x[1]][c-1]+=x[4]?.5:1)});return L}
-function snap(){const L=lit();let s=0;const bk=L.map(a=>{a.forEach(v=>{if(v>=1)s++});return a.every(v=>v>=1)});return{L,s,bk}}
-const TXT=["نجمة جديدة أضاءت في سمائك ⭐","أحسنت! كلمة الله سراج لرجلك 🕯️","استمر، خطوة بعد خطوة 🌟","ما أجمل أن تلتقي بالله كل يوم ✨","سمائك تتألق بقراءتك 🌌"];
-function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),3200)}
-function tick(d,t){const b=snap(),was=isD(d,t);S.done[d]=S.done[d]||{};S.done[d][t]=was?0:1;sv();const a=snap();fresh={};
- if(!was){P.det.forEach(x=>{if(x[0]==d&&x[2]==t)x[3].forEach(c=>{if(b.L[x[1]][c-1]<1)fresh[x[1]+'_'+c]=1})});
-  const nb=a.bk.findIndex((v,i)=>v&&!b.bk[i]);
-  toast(nb>=0?`🎉 اكتملت كوكبة «${BK[nb].n}»! نجومك ${a.s} من 1189`:TXT[(d+a.s)%TXT.length]+` (${a.s} / 1189)`);}
- draw()}
-function hdr(){const a=snap(),dd=D.filter(x=>isD(x.d,'o')&&isD(x.d,'n')).length;$('#sub').textContent=`نجوم مضيئة ${a.s} من 1189 · أيام مكتملة ${dd} من ${D.length}`;$('#pb').style.width=(a.s/11.89)+'%'}
-function blk(x,t){const o=t=='o',k=o?'ot':'nt';return `<div class="card"><h3>${o?'العهد القديم':'العهد الجديد'}</h3><div class="ref">${x[k]}</div><div class="ttl">${x[k+'_t']}</div><div class="bg">${x[k+'_bg']}</div>${x.sat?'':`<div class="q">💭 ${x[k+'_q']}</div>`}<button class="chk ${isD(x.d,t)?'on':''}" data-k="${x.d}${t}">${isD(x.d,t)?'✔ تمت القراءة':'☐ تمت القراءة'}</button></div>`}
-function viewD(){const x=D[cur];return `<div class="row"><button data-i="${cur+1}">‹ التالي</button><div class="grow">اليوم ${x.d} من ${D.length}<br><small>${dn(x.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div><button data-i="${cur-1}">السابق ›</button></div>
-${x.sat?`<div class="card sat"><h3>سبت المراجعة والتأمل — الأسبوع ${x.wk}</h3><div class="bg">${x.review}</div><div class="q">${x.q}</div><div class="v">📜 شاهد الأسبوع: ${x.verse}</div></div>`:''}${blk(x,'o')}${blk(x,'n')}
-<div class="row"><button class="btn" data-i="today" style="flex:1">العودة لقراءة اليوم</button></div>`}
-function viewP(){const ms=[...new Set(D.map(x=>x.date.slice(0,7)))],sel=tab=='p'&&window.pm?window.pm:D[cur].date.slice(0,7);
- return `<select id="pm">${ms.map(m=>`<option value="${m}" ${m==sel?'selected':''}>${pd(m+'-01').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})}</option>`).join('')}</select><div class="card" style="padding:0">${D.map((x,i)=>x.date.slice(0,7)==sel?`<div class="r ${i==today()?'now':''} ${x.sat?'s':''}" data-i="${i+1}"><b>${x.d}</b><div>${dn(x.date,{weekday:'short',day:'numeric',month:'short'})}<br><span class="n">${x.ot}<br>${x.nt}</span></div><div class="ck">${isD(x.d,'o')?'✅':'⬜'} ${isD(x.d,'n')?'✅':'⬜'}</div></div>`:'').join('')}</div>
-<div class="row"><button class="btn" id="ex" style="flex:1">💾 حفظ نسخة من تقدمي</button><button class="btn" id="im" style="flex:1">📂 استعادة نسخة</button></div>`}
-let SK=null;
-function mkSky(){let h='';BK.forEach((b,k)=>{const a=k*2.39996,rd=82*Math.sqrt(k+.6),cx=rd*Math.cos(a),cy=rd*Math.sin(a),r=Math.min(60,10+5*Math.sqrt(b.c)),pts=[];
- for(let j=0;j<b.c;j++){const g=j*2.39996+k,q=b.c>1?r*Math.sqrt((j+.5)/b.c):0;pts.push([cx+q*Math.cos(g),cy+q*Math.sin(g)])}
- h+=`<polyline class="ln" id="l${k}" points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`;
- pts.forEach((p,j)=>h+=`<circle class="st" id="s${k}_${j+1}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${b.c>100?2:2.6}"/>`);
- h+=`<text class="lb" id="t${k}" x="${cx.toFixed(1)}" y="${(cy+r+13).toFixed(1)}">${b.n}</text>`});
- return `<svg id="svg" viewBox="-720 -720 1440 1440" style="width:${zoom*100}%">${h}</svg>`}
-function viewS(){const a=snap();return `<div class="sky"><div class="sum"><div><b>${a.s}</b>نجمة</div><div><b>${a.bk.filter(Boolean).length}</b>كوكبة مكتملة</div><div><b>${(a.s/11.89).toFixed(1)}%</b>من السماء</div></div>${mkSky()}</div><div class="row" style="margin-top:8px"><button class="btn" data-z="-1" style="flex:1">تصغير −</button><button class="btn" data-z="1" style="flex:1">تكبير +</button></div><p class="bg">كل إصحاح تقرؤه نجمة تضيء، وعند اكتمال سفر تتصل نجومه في كوكبة. اضغط «تكبير» وحرّك السماء لتراها.</p>`}
-function paintSky(){const a=snap();a.L.forEach((arr,k)=>{arr.forEach((v,j)=>{const e=document.getElementById(`s${k}_${j+1}`);if(e){e.setAttribute('class','st'+(v>=1?' on':v>0?' h':'')+(fresh[k+'_'+(j+1)]?' new':''))}});
- const l=document.getElementById('l'+k),t=document.getElementById('t'+k);if(l)l.classList.toggle('on',a.bk[k]);if(t)t.classList.toggle('on',a.bk[k])})}
-function draw(){hdr();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));const m=$('#m');
- m.innerHTML=tab=='d'?viewD():tab=='p'?viewP():viewS();if(tab=='s')paintSky()}
-document.addEventListener('click',e=>{const n=e.target.closest('nav button');if(n){tab=n.dataset.t;draw();scrollTo(0,0);return}
- const c=e.target.closest('[data-k]');if(c){const v=c.dataset.k;tick(+v.slice(0,-1),v.slice(-1));return}
- const i=e.target.closest('[data-i]');if(i){const v=i.dataset.i;cur=v=='today'?today():Math.min(Math.max(+v-1,0),D.length-1);tab='d';draw();scrollTo(0,0);return}
- const z=e.target.closest('[data-z]');if(z){zoom=Math.min(4,Math.max(1,zoom+.5*z.dataset.z));draw();return}
- if(e.target.id=='ex'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='bible-plan-progress.json';a.click()}
- if(e.target.id=='im'){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{try{const o=JSON.parse(t);if(o.done){S=o;sv();draw();toast('تمت استعادة تقدمك ✅')}}catch(x){toast('الملف غير صالح')}});f.click()}});
-document.addEventListener('change',e=>{if(e.target.id=='pm'){window.pm=e.target.value;draw()}});
+const P=PLAN,BK=P.books,U=P.units,CM=P.cm,K='bible10v2',$=s=>document.querySelector(s);
+const EM=["🌍", "🌊", "🕯️", "🏕️", "📜", "🏰", "⚔️", "🌾", "🪨", "👑", "🏛️", "🔥", "📚", "⛪", "🧱", "🏗️", "👸", "⚖️", "🎶", "💡", "⏳", "🌹", "🕊️", "🏺", "💧", "🦴", "🦁", "💔", "🦗", "🍇", "⛰️", "🐋", "🌱", "⛈️", "🔭", "🔥", "🏗️", "🐴", "📯", "🤴", "🦁", "🩺", "🦅", "🔥", "📖", "🤝", "🏺", "🕊️", "🛡️", "😊", "👑", "☁️", "⏰", "📋", "🏁", "🌿", "✉️", "⛪", "🛠️", "🧱", "🌟", "❤️", "🏠", "🤲", "🛡️", "🌈"];
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+const pd=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dn=(s,o)=>pd(s).toLocaleDateString('ar-EG-u-nu-latn',o||{weekday:'long',day:'numeric',month:'long'});
+const defS=()=>P.days.map(x=>({date:x.date,o:x.oc.map(s=>[s[0],s[1],0,0]),n:[[x.nc[0],[x.nc[1]],x.nc[2],x.nc[3]]]}));
+const sch=()=>S.sched||(S.sched=defS());
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const bits=(b,c)=>(S.read[b]&&S.read[b][c])||0,need=p=>p==1?1:p==2?2:3;
+function setB(b,c,v){(S.read[b]=S.read[b]||{})[c]=v}
+const isDone=ch=>!ch||ch.every(s=>s[1].every(c=>(bits(s[0],c)&need(s[2]))==need(s[2])));
+function flip(ch){const d=isDone(ch);ch.forEach(s=>s[1].forEach(c=>setB(s[0],c,d?bits(s[0],c)&~need(s[2]):bits(s[0],c)|need(s[2]))))}
+if(!S){S={read:{}};let o=null;try{o=JSON.parse(localStorage.getItem('bible10v1'))}catch(e){}
+ if(o&&o.done){defS().forEach((d,i)=>{const x=o.done[i+1]||{};if(x.o)flip(d.o);if(x.n)flip(d.n)});S.sched=null;sv()}else if(!o){S.fresh=1}}
+function ref(ch){return ch.map(s=>{const r=[];let a=s[1][0],p=a;s[1].slice(1).concat([0]).forEach(c=>{if(c==p+1)p=c;else{r.push(a==p?a:a+'–'+p);a=c;p=c}});let t=BK[s[0]].n+' '+r.join('،');if(s[2]==1)t+=': 1–'+s[3];if(s[2]==2)t+=': '+(s[3]+1)+'–نهاية الإصحاح';return t}).join(' + ')}
+function info(ch){const f=ch[0],l=ch[ch.length-1],u=U[CM[f[0]][f[1][0]-1]],w=U[CM[l[0]][l[1][l[1].length-1]-1]];return{t:u[0]==w[0]?u[0]:u[0]+' / '+w[0],bg:u[1],q:u[2]}}
+const nt=cnt=>0;
+function lit(){const L=BK.map((b,k)=>Array.from({length:b.c},(_,i)=>bits(k,i+1)));let s=0;const bk=L.map(a=>{a.forEach(v=>{if(v==3)s++});return a.every(v=>v==3)});return{L,s,bk}}
+let cur=0,tab='d',pm=null;
+function todayI(){const t=iso(new Date()),d=sch();let i=d.findIndex(x=>x.date>=t);return i<0?d.length-1:i}
+cur=todayI();
+function verses(){const d=sch(),V={},used=new Set();d.forEach((x,i)=>{if(pd(x.date).getDay()!=6)return;const cov=new Set();d.slice(Math.max(0,i-6),i).forEach(y=>[...(y.o||[]),...(y.n||[])].forEach(s=>s[1].forEach(c=>cov.add(s[0]+'_'+c))));const p=P.pool.find(p=>!used.has(p[0])&&cov.has(p[1]+'_'+p[2]));if(p){used.add(p[0]);V[i]=p[0]}});return V}
+const QS=["ما أهم فكرة تعلمتها هذا الأسبوع؟","أي نص لمس قلبي وكيف أحوله إلى صلاة؟","ما الذي لم أفهمه؟ دوّن سؤالًا.","أي صفة لله ظهرت لي؟","ما خطوة عملية أطبقها؟"];
+const MS=["نجمة جديدة أضاءت في سمائك ⭐","أحسنت! كلمتك سراج لرجلك 🕯️","خطوة بعد خطوة 🌟","ما أجمل لقاءك بالله ✨"];
+function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),3000)}
+function modal(h){$('#ov').innerHTML='<div class="ov"><div>'+h+'</div></div>'}function closeM(){$('#ov').innerHTML=''}
+function after(b){sv();const a=lit(),nb=a.bk.findIndex((v,i)=>v&&!b.bk[i]);draw();
+ if(a.bk.every(Boolean)&&!b.bk.every(Boolean))modal('<div class="big">✝️</div><h2>اكتملت السماء كلها!</h2><p>66 كوكبة تجمّعت في صورة الصليب والنور. «أنا هو نور العالم» — يوحنا 8: 12</p><button class="btn" data-x="1">آمين</button>');
+ else if(nb>=0)modal(`<div class="big">${EM[nb]}</div><h2>اكتملت كوكبة «${BK[nb].n}»</h2><p>نجومها اتصلت في سمائك ✨<br>${a.s} نجمة من 1189</p><button class="btn" data-x="1">تابع</button>`);
+ else if(a.s>b.s)toast(MS[a.s%4]+` (${a.s} / 1189)`)}
+function hdr(){const a=lit();$('#sub').textContent=`نجوم مضيئة ${a.s} من 1189 · كوكبات مكتملة ${a.bk.filter(Boolean).length} من 66`;$('#pb').style.width=(a.s/11.89)+'%'}
+function blk(x,k,i){const ch=x[k],o=k=='o',n=ch&&info(ch);if(!ch)return`<div class="card"><h3>${o?'العهد القديم':'العهد الجديد'}</h3><div class="bg">لا توجد قراءة اليوم من هذا العهد.</div></div>`;const d=isDone(ch);
+ return `<div class="card"><h3>${o?'العهد القديم':'العهد الجديد'}</h3><div class="ref">${ref(ch)}</div><div class="ttl">${n.t}</div><div class="bg">${n.bg}</div>${pd(x.date).getDay()==6?'':`<div class="q">💭 ${n.q}</div>`}<button class="chk ${d?'on':''}" data-k="${i}${k}">${d?'✔ تمت القراءة':'☐ تمت القراءة'}</button></div>`}
+function viewD(){const d=sch(),x=d[cur],V=verses();if(S.fresh)return `<div class="card"><h3>مرحبًا</h3><p>اختر مدة قراءة كل عهد وسيحسب التطبيق القراءات تلقائيًا، أو ابدأ بالخطة الجاهزة (10 شهور).</p><button class="chk" data-pl="1">ضبط المدة</button><button class="chk" data-def="1">الخطة الجاهزة</button></div>`;
+ return `<div class="row"><button data-g="${cur+1}">‹ التالي</button><div class="grow">اليوم ${cur+1} من ${d.length}<br><small>${dn(x.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div><button data-g="${cur-1}">السابق ›</button></div>
+${pd(x.date).getDay()==6?`<div class="card sat"><h3>سبت المراجعة والتأمل</h3><div class="q">${QS[cur%5]}</div>${V[cur]?`<div class="v">📜 شاهد الأسبوع: ${V[cur]}</div>`:''}</div>`:''}${blk(x,'o',cur)}${blk(x,'n',cur)}<div class="row"><button style="flex:1" data-g="t">قراءة اليوم</button><button style="flex:1" data-pl="1">⚙️ تغيير المدة</button></div>`}
+function viewP(){const d=sch(),ms=[...new Set(d.map(x=>x.date.slice(0,7)))],sel=pm||d[cur].date.slice(0,7),t=todayI();
+ return `<select id="pm">${ms.map(m=>`<option value="${m}" ${m==sel?'selected':''}>${pd(m+'-01').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})}</option>`).join('')}</select><div class="card" style="padding:0">${d.map((x,i)=>x.date.slice(0,7)==sel?`<div class="r ${i==t?'now':''} ${pd(x.date).getDay()==6?'s':''}" data-g="${i}"><b>${i+1}</b><div>${dn(x.date,{weekday:'short',day:'numeric',month:'short'})}<br><span class="n">${x.o?ref(x.o):'—'}<br>${x.n?ref(x.n):'—'}</span></div><div>${x.o?(isDone(x.o)?'✅':'⬜'):''} ${x.n?(isDone(x.n)?'✅':'⬜'):''}</div></div>`:'').join('')}</div>
+<div class="row"><button class="btn" style="flex:1" data-pl="1">⚙️ تغيير المدة</button><button class="btn" id="ex" style="flex:1">💾 نسخة</button><button class="btn" id="im" style="flex:1">📂 استعادة</button></div>`}
+let rb=0;
+function viewR(){const b=BK[rb];return `<div class="card"><h3>قرأتَ خارج الخطة؟ علّم الإصحاحات هنا فتضيء نجومها وتُحسب في الخطة تلقائيًا</h3><select id="rb">${BK.map((x,k)=>`<option value="${k}" ${k==rb?'selected':''}>${x.n}</option>`).join('')}</select><div class="g" style="margin-top:10px">${Array.from({length:b.c},(_,i)=>{const v=bits(rb,i+1);return `<button class="${v==3?'on':v?'h':''}" data-f="${i+1}">${i+1}</button>`}).join('')}</div><div class="row"><button class="btn" style="flex:1" data-fa="1">علّم السفر كله</button><button class="btn" style="flex:1" data-fa="0">إلغاء الكل</button></div></div>`}
+function pts(k,n){const R=n>1?36:0;return Array.from({length:n},(_,j)=>{const g=j*2.39996+k,q=R*Math.sqrt((j+.5)/n);return[50+q*Math.cos(g),50+q*Math.sin(g)]})}
+function viewS(){const a=lit(),all=a.bk.every(Boolean);
+ const fin=all?`<div class="fin"><svg viewBox="0 0 200 200"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe28a"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="85" r="85" fill="url(#gl)" opacity=".6"/>${Array.from({length:16},(_,i)=>{const t=i*Math.PI/8;return `<line x1="100" y1="85" x2="${100+95*Math.cos(t)}" y2="${85+95*Math.sin(t)}" stroke="#ffe28a" stroke-width="1" opacity=".5"/>`}).join('')}<rect x="92" y="35" width="16" height="130" rx="3" fill="#ffd54a"/><rect x="55" y="65" width="90" height="16" rx="3" fill="#ffd54a"/><text x="100" y="28" font-size="26" text-anchor="middle">🕊️</text><text x="100" y="188" font-size="13" fill="#ffe28a" text-anchor="middle">أنا هو نور العالم</text></svg><img src="final.jpg" alt="" style="max-width:100%;border-radius:12px" onerror="this.remove()"></div>`:'';
+ return fin+`<div class="sg">${BK.map((b,k)=>{const L=a.L[k],d=a.bk[k],p=pts(k,b.c),r=b.c>100?1.5:b.c>40?2.1:3;return `<div class="bk ${d?'done':''}"><svg viewBox="0 0 100 100">${d?`<text class="em" x="50" y="50" style="font-size:34px;opacity:.35">${EM[k]}</text><polyline class="ln" points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`:''}${p.map((q,j)=>`<circle class="st ${L[j]==3?'on':L[j]?'h':''}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}"/>`).join('')}</svg>${d?EM[k]+' ':''}<b>${b.n}</b><br>${L.filter(v=>v==3).length} / ${b.c}</div>`}).join('')}</div>`}
+function planner(){const o=(v)=>Array.from({length:24},(_,i)=>`<option ${i+1==v?'selected':''}>${i+1}</option>`).join('');
+ modal(`<h2>مدة القراءة</h2><p style="color:#cfd6f5;font-size:14px">يُحسب كل شيء من اليوم على الإصحاحات التي لم تقرأها بعد</p><label>العهد القديم (شهور)</label><select id="om">${o(10)}</select><label>العهد الجديد (شهور)</label><select id="nm">${o(10)}</select><p id="est" style="font-size:13px;color:#cfd6f5"></p><button class="btn" data-go="1">طبّق</button> <button class="btn" data-x="1" style="background:#26325e;color:#fff">إلغاء</button>`);est()}
+const OTO=[0,1,...Array.from({length:34},(_,i)=>i+5),2,3,4],NTO=Array.from({length:27},(_,i)=>i+39);
+const unread=o=>o.flatMap(b=>Array.from({length:BK[b].c},(_,i)=>i+1).filter(c=>bits(b,c)!=3).map(c=>[b,c]));
+const span=(m,f)=>{const e=new Date(f);e.setMonth(e.getMonth()+m);return Math.round((e-f)/864e5)};
+function est(){const f=new Date();f.setHours(0,0,0,0);const a=+$('#om').value,b=+$('#nm').value;$('#est').textContent=`القديم: نحو ${(unread(OTO).length/span(a,f)).toFixed(1)} إصحاح يوميًا · الجديد: نحو ${(unread(NTO).length/span(b,f)).toFixed(1)}`}
+function apply(om,nm){const f=new Date();f.setHours(0,0,0,0);const old=sch().filter(x=>x.date<iso(f));
+ const dist=(l,D)=>{const w=Array.from({length:D},(_,j)=>new Date(+f+j*864e5).getDay()==6?.5:1),T=w.reduce((a,b)=>a+b,0);let c=0,k=0;return w.map(x=>{c+=x;const e=Math.round(c/T*l.length),ch=l.slice(k,e);k=e;const g=[];ch.forEach(([b,n])=>{const z=g[g.length-1];if(z&&z[0]==b&&z[1][z[1].length-1]==n-1)z[1].push(n);else g.push([b,[n],0,0])});return g.length?g:null})};
+ const Do=span(om,f),Dn=span(nm,f),o=dist(unread(OTO),Do),n=dist(unread(NTO),Dn),nw=[];
+ for(let j=0;j<Math.max(Do,Dn);j++)nw.push({date:iso(new Date(+f+j*864e5)),o:o[j]||null,n:n[j]||null});
+ S.sched=old.concat(nw);S.fresh=0;sv();cur=todayI();closeM();draw();toast('تم حساب خطتك الجديدة ✅')}
+function draw(){hdr();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));$('#m').innerHTML={d:viewD,p:viewP,r:viewR,s:viewS}[tab]()}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let t;
+ if(t=q('nav button')){tab=t.dataset.t;draw();scrollTo(0,0)}
+ else if(t=q('[data-k]')){const i=parseInt(t.dataset.k),k=t.dataset.k.slice(-1),b=lit();flip(sch()[i][k]);after(b)}
+ else if(t=q('[data-g]')){const v=t.dataset.g;cur=v=='t'?todayI():Math.min(Math.max(+v,0),sch().length-1);tab='d';draw();scrollTo(0,0)}
+ else if(t=q('[data-f]')){const b=lit(),c=+t.dataset.f;setB(rb,c,bits(rb,c)==3?0:3);after(b)}
+ else if(t=q('[data-fa]')){const b=lit();for(let c=1;c<=BK[rb].c;c++)setB(rb,c,t.dataset.fa=='1'?3:0);after(b)}
+ else if(q('[data-pl]'))planner();else if(q('[data-x]'))closeM();else if(q('[data-go]'))apply(+$('#om').value,+$('#nm').value);
+ else if(q('[data-def]')){S.fresh=0;for(let c=1;c<=22;c++)setB(0,c,3);sv();draw()}
+ else if(e.target.id=='ex'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='bible-plan-progress.json';a.click()}
+ else if(e.target.id=='im'){const f=document.createElement('input');f.type='file';f.onchange=()=>f.files[0].text().then(x=>{try{const o=JSON.parse(x);if(o.read){S=o;sv();draw();toast('تمت الاستعادة ✅')}}catch(z){toast('ملف غير صالح')}});f.click()}});
+document.addEventListener('change',e=>{if(e.target.id=='pm'){pm=e.target.value;draw()}if(e.target.id=='rb'){rb=+e.target.value;draw()}if(e.target.id=='om'||e.target.id=='nm')est()});
 draw();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
