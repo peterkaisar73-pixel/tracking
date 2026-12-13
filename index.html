@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خطة قراءة الكتاب المقدس · 10 شهور</title>
+<meta name="theme-color" content="#0b1530"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#f6f7fb;--c:#fff;--t:#1b2440;--m:#6a7391;--a:#2f5496;--g:#d9a520;--ok:#2e9b5f;--b:#dde1ee}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1426;--c:#18203a;--t:#e8ebf7;--m:#98a2c4;--a:#7da2ff;--b:#2a3355}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:70px}
+header{background:#0b1530;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;text-align:center}
+header h1{margin:0;font-size:17px}header small{color:#aab6e6}
+.bar{height:6px;background:#26325e;border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a520,#ffe28a);width:0;transition:width .6s}
+main{max-width:760px;margin:0 auto;padding:12px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--m);padding:12px 4px;font:inherit;font-size:14px}nav button.on{color:var(--a);font-weight:700;box-shadow:inset 0 3px var(--a)}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin:10px 0}
+.card h3{margin:0 0 2px;font-size:13px;color:var(--m);font-weight:600}.ref{font-size:21px;font-weight:700}.ttl{color:var(--a);margin:2px 0 6px}
+.bg,.q{font-size:14px;color:var(--m);margin:6px 0}.q{color:var(--t)}
+.chk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px;border:2px solid var(--a);border-radius:12px;background:none;color:var(--a);font:inherit;font-weight:700;font-size:16px}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sat{border-color:var(--g);background:linear-gradient(var(--c),var(--c)) padding-box}.v{font-size:19px;color:var(--g);font-weight:700}
+.row{display:flex;gap:6px;align-items:center}.row button,.btn{border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}.row .grow{flex:1;text-align:center;font-weight:700}
+.r{display:grid;grid-template-columns:34px 1fr auto;gap:8px;padding:10px;border-bottom:1px solid var(--b);cursor:pointer;font-size:14px}.r.now{background:rgba(217,165,32,.15)}.r.s{background:rgba(46,155,95,.08)}.r b{color:var(--a)}.r .n{color:var(--m)}.ck{white-space:nowrap}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--b);background:var(--c);color:var(--t);font:inherit}
+.sky{background:radial-gradient(ellipse at 50% 40%,#16245a,#070b1d 70%);border-radius:14px;overflow:auto;height:68vh;touch-action:pan-x pan-y pinch-zoom}
+.sky svg{display:block;min-width:100%}.st{fill:#4b5a96;opacity:.45;transition:.5s}.st.on{fill:#ffe28a;opacity:1;filter:drop-shadow(0 0 3px #ffd54a);animation:tw 3s infinite}.st.h{fill:#ffe28a;opacity:.85}.st.new{animation:pop 1.2s}
+.ln{stroke:#ffd54a;stroke-width:.8;fill:none;opacity:0;transition:opacity 1s}.ln.on{opacity:.7}.lb{fill:#6f7db5;font-size:10px;text-anchor:middle}.lb.on{fill:#ffe28a;font-weight:700}
+@keyframes tw{50%{opacity:.6}}@keyframes pop{0%{r:2;opacity:0}40%{r:9;opacity:1}100%{}}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top));inset-inline:12px;margin:auto;max-width:420px;background:#0b1530;color:#ffe28a;border:1px solid #d9a520;border-radius:14px;padding:12px 16px;text-align:center;z-index:9;transform:translateY(-140px);transition:.5s}.toast.show{transform:none}
+.sum{display:flex;justify-content:space-around;text-align:center;color:#cfd6f5;padding:8px 0}.sum b{display:block;color:#ffe28a;font-size:20px}
+</style></head><body>
+<header><h1>📖 خطة قراءة الكتاب المقدس</h1><small id="sub"></small><div class="bar"><i id="pb"></i></div></header>
+<main id="m"></main><div class="toast" id="ts"></div>
+<nav><button data-t="d">اليوم</button><button data-t="p">الخطة</button><button data-t="s">السماء ✨</button></nav>
+<script src="data.js"></script>
+<script>
+const P=PLAN,K='bible10v1',D=P.days,BK=P.books;let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{done:{1:{o:1},2:{o:1},3:{o:1},4:{o:1}}};
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},$=s=>document.querySelector(s);
+const pd=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])},dn=(s,o)=>pd(s).toLocaleDateString('ar-EG-u-nu-latn',o||{weekday:'long',day:'numeric',month:'long'});
+const isD=(d,t)=>!!(S.done[d]&&S.done[d][t]);
+function today(){const t=new Date();t.setHours(0,0,0,0);return Math.min(Math.max(Math.round((t-pd(D[0].date))/864e5),0),D.length-1)}
+let cur=today(),tab='d',zoom=1,fresh={};
+function lit(){const L=BK.map(b=>new Array(b.c).fill(0));P.det.forEach(x=>{if(isD(x[0],x[2]))x[3].forEach(c=>L[x[1]][c-1]+=x[4]?.5:1)});return L}
+function snap(){const L=lit();let s=0;const bk=L.map(a=>{a.forEach(v=>{if(v>=1)s++});return a.every(v=>v>=1)});return{L,s,bk}}
+const TXT=["نجمة جديدة أضاءت في سمائك ⭐","أحسنت! كلمة الله سراج لرجلك 🕯️","استمر، خطوة بعد خطوة 🌟","ما أجمل أن تلتقي بالله كل يوم ✨","سمائك تتألق بقراءتك 🌌"];
+function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),3200)}
+function tick(d,t){const b=snap(),was=isD(d,t);S.done[d]=S.done[d]||{};S.done[d][t]=was?0:1;sv();const a=snap();fresh={};
+ if(!was){P.det.forEach(x=>{if(x[0]==d&&x[2]==t)x[3].forEach(c=>{if(b.L[x[1]][c-1]<1)fresh[x[1]+'_'+c]=1})});
+  const nb=a.bk.findIndex((v,i)=>v&&!b.bk[i]);
+  toast(nb>=0?`🎉 اكتملت كوكبة «${BK[nb].n}»! نجومك ${a.s} من 1189`:TXT[(d+a.s)%TXT.length]+` (${a.s} / 1189)`);}
+ draw()}
+function hdr(){const a=snap(),dd=D.filter(x=>isD(x.d,'o')&&isD(x.d,'n')).length;$('#sub').textContent=`نجوم مضيئة ${a.s} من 1189 · أيام مكتملة ${dd} من ${D.length}`;$('#pb').style.width=(a.s/11.89)+'%'}
+function blk(x,t){const o=t=='o',k=o?'ot':'nt';return `<div class="card"><h3>${o?'العهد القديم':'العهد الجديد'}</h3><div class="ref">${x[k]}</div><div class="ttl">${x[k+'_t']}</div><div class="bg">${x[k+'_bg']}</div>${x.sat?'':`<div class="q">💭 ${x[k+'_q']}</div>`}<button class="chk ${isD(x.d,t)?'on':''}" data-k="${x.d}${t}">${isD(x.d,t)?'✔ تمت القراءة':'☐ تمت القراءة'}</button></div>`}
+function viewD(){const x=D[cur];return `<div class="row"><button data-i="${cur+1}">‹ التالي</button><div class="grow">اليوم ${x.d} من ${D.length}<br><small>${dn(x.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div><button data-i="${cur-1}">السابق ›</button></div>
+${x.sat?`<div class="card sat"><h3>سبت المراجعة والتأمل — الأسبوع ${x.wk}</h3><div class="bg">${x.review}</div><div class="q">${x.q}</div><div class="v">📜 شاهد الأسبوع: ${x.verse}</div></div>`:''}${blk(x,'o')}${blk(x,'n')}
+<div class="row"><button class="btn" data-i="today" style="flex:1">العودة لقراءة اليوم</button></div>`}
+function viewP(){const ms=[...new Set(D.map(x=>x.date.slice(0,7)))],sel=tab=='p'&&window.pm?window.pm:D[cur].date.slice(0,7);
+ return `<select id="pm">${ms.map(m=>`<option value="${m}" ${m==sel?'selected':''}>${pd(m+'-01').toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})}</option>`).join('')}</select><div class="card" style="padding:0">${D.map((x,i)=>x.date.slice(0,7)==sel?`<div class="r ${i==today()?'now':''} ${x.sat?'s':''}" data-i="${i+1}"><b>${x.d}</b><div>${dn(x.date,{weekday:'short',day:'numeric',month:'short'})}<br><span class="n">${x.ot}<br>${x.nt}</span></div><div class="ck">${isD(x.d,'o')?'✅':'⬜'} ${isD(x.d,'n')?'✅':'⬜'}</div></div>`:'').join('')}</div>
+<div class="row"><button class="btn" id="ex" style="flex:1">💾 حفظ نسخة من تقدمي</button><button class="btn" id="im" style="flex:1">📂 استعادة نسخة</button></div>`}
+let SK=null;
+function mkSky(){let h='';BK.forEach((b,k)=>{const a=k*2.39996,rd=82*Math.sqrt(k+.6),cx=rd*Math.cos(a),cy=rd*Math.sin(a),r=Math.min(60,10+5*Math.sqrt(b.c)),pts=[];
+ for(let j=0;j<b.c;j++){const g=j*2.39996+k,q=b.c>1?r*Math.sqrt((j+.5)/b.c):0;pts.push([cx+q*Math.cos(g),cy+q*Math.sin(g)])}
+ h+=`<polyline class="ln" id="l${k}" points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`;
+ pts.forEach((p,j)=>h+=`<circle class="st" id="s${k}_${j+1}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${b.c>100?2:2.6}"/>`);
+ h+=`<text class="lb" id="t${k}" x="${cx.toFixed(1)}" y="${(cy+r+13).toFixed(1)}">${b.n}</text>`});
+ return `<svg id="svg" viewBox="-720 -720 1440 1440" style="width:${zoom*100}%">${h}</svg>`}
+function viewS(){const a=snap();return `<div class="sky"><div class="sum"><div><b>${a.s}</b>نجمة</div><div><b>${a.bk.filter(Boolean).length}</b>كوكبة مكتملة</div><div><b>${(a.s/11.89).toFixed(1)}%</b>من السماء</div></div>${mkSky()}</div><div class="row" style="margin-top:8px"><button class="btn" data-z="-1" style="flex:1">تصغير −</button><button class="btn" data-z="1" style="flex:1">تكبير +</button></div><p class="bg">كل إصحاح تقرؤه نجمة تضيء، وعند اكتمال سفر تتصل نجومه في كوكبة. اضغط «تكبير» وحرّك السماء لتراها.</p>`}
+function paintSky(){const a=snap();a.L.forEach((arr,k)=>{arr.forEach((v,j)=>{const e=document.getElementById(`s${k}_${j+1}`);if(e){e.setAttribute('class','st'+(v>=1?' on':v>0?' h':'')+(fresh[k+'_'+(j+1)]?' new':''))}});
+ const l=document.getElementById('l'+k),t=document.getElementById('t'+k);if(l)l.classList.toggle('on',a.bk[k]);if(t)t.classList.toggle('on',a.bk[k])})}
+function draw(){hdr();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));const m=$('#m');
+ m.innerHTML=tab=='d'?viewD():tab=='p'?viewP():viewS();if(tab=='s')paintSky()}
+document.addEventListener('click',e=>{const n=e.target.closest('nav button');if(n){tab=n.dataset.t;draw();scrollTo(0,0);return}
+ const c=e.target.closest('[data-k]');if(c){const v=c.dataset.k;tick(+v.slice(0,-1),v.slice(-1));return}
+ const i=e.target.closest('[data-i]');if(i){const v=i.dataset.i;cur=v=='today'?today():Math.min(Math.max(+v-1,0),D.length-1);tab='d';draw();scrollTo(0,0);return}
+ const z=e.target.closest('[data-z]');if(z){zoom=Math.min(4,Math.max(1,zoom+.5*z.dataset.z));draw();return}
+ if(e.target.id=='ex'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='bible-plan-progress.json';a.click()}
+ if(e.target.id=='im'){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{try{const o=JSON.parse(t);if(o.done){S=o;sv();draw();toast('تمت استعادة تقدمك ✅')}}catch(x){toast('الملف غير صالح')}});f.click()}});
+document.addEventListener('change',e=>{if(e.target.id=='pm'){window.pm=e.target.value;draw()}});
+draw();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
