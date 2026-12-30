@@ -100,4 +100,6 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let t;
  else if(e.target.id=='im'){const f=document.createElement('input');f.type='file';f.onchange=()=>f.files[0].text().then(x=>{try{const o=JSON.parse(x);if(o.read){S=o;sv();draw();toast('تمت الاستعادة ✅')}}catch(z){toast('ملف غير صالح')}});f.click()}});
 document.addEventListener('change',e=>{if(e.target.id=='pm'){pm=e.target.value;draw()}if(e.target.id=='rb'){rb=+e.target.value;draw()}if(e.target.id=='om'||e.target.id=='nm')est()});
 draw();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+</script>
+<script src="dashboard.js"></script>
+</body></html>
